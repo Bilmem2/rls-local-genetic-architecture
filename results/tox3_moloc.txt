@@ -1,0 +1,56 @@
+TOX3 three-trait colocalization (moloc 0.1.0 )
+a = RLS (Akcimen 2026 EUR), b = PD (Nalls 2019, no 23andMe), c = oligodendrocyte TOX3 eQTL (SingleBrain)
+window +-500 kb around rs3104769 (hg38), variants in all three: 2117 
+
+Pairwise coloc.abf on the same variants (PP.H3, PP.H4):
+  p12 = 1e-06
+         PP.H3.abf PP.H4.abf
+RLSxPD       0.397     0.588
+RLSxeQTL     0.175     0.825
+PDxeQTL      0.402     0.583
+  p12 = 1e-05
+         PP.H3.abf PP.H4.abf
+RLSxPD       0.063     0.935
+RLSxeQTL     0.021     0.979
+PDxeQTL      0.064     0.933
+  p12 = 5e-05
+         PP.H3.abf PP.H4.abf
+RLSxPD       0.013     0.986
+RLSxeQTL     0.004     0.996
+PDxeQTL      0.014     0.986
+
+moloc priors (one / two / three traits) = 0.000100 / 0.000010 / 0.000001
+  PPA(abc, one variant shared by all three) = 0.888
+  top configurations:
+       PPA
+abc  0.888
+ac,b 0.066
+ab,c 0.021
+a,bc 0.021
+ac   0.002
+  best SNP for abc:     coloc_ppas best.snp.coloc
+abc  0.8880565      rs3104774
+
+moloc priors (one / two / three traits) = 0.0001000 / 0.0000100 / 0.0000001
+  PPA(abc, one variant shared by all three) = 0.442
+  top configurations:
+       PPA
+abc  0.442
+ac,b 0.331
+ab,c 0.105
+a,bc 0.102
+ac   0.012
+  best SNP for abc:     coloc_ppas best.snp.coloc
+abc  0.4423713      rs3104774
+
+moloc priors (one / two / three traits) = 0.0001000 / 0.0000010 / 0.0000001
+  PPA(abc, one variant shared by all three) = 0.876
+  top configurations:
+        PPA
+abc   0.876
+ac,b  0.066
+ab,c  0.021
+a,bc  0.020
+a,b,c 0.015
+  best SNP for abc:     coloc_ppas best.snp.coloc
+abc  0.8758434      rs3104774

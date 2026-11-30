@@ -71,4 +71,18 @@ step python  scripts/6_cross_ancestry_tox3/forest_tox3.py       # Figure 5
 step Rscript scripts/7_figures/forest_rg.R                      # Figure 2
 step python  scripts/7_figures/coloc_selectivity.py             # Figure 3
 
+# ---- Stage 8: brain cell-type follow-up of the colocalizing pairs ----
+step bash    scripts/8_celltype/get_celltype_data.sh            # SingleBrain eQTL windows + CATlas cCREs
+for ct in OD OPC Ast MG Ext IN End; do
+  step Rscript scripts/8_celltype/celltype_eqtl_coloc.R "$ct"   # coloc.abf per cell type
+done
+step python  scripts/8_celltype/combine_celltype_results.py     # Supplementary Table S6
+step Rscript scripts/8_celltype/tox3_moloc.R                    # three-trait test at TOX3
+step Rscript scripts/8_celltype/shared_variant_credible_sets.R  # 95% credible sets of the shared variants
+step python  scripts/8_celltype/catlas_overlap.py               # adult brain cCREs
+step python  scripts/8_celltype/fetal_atac_overlap.py           # fetal brain chromatin, top 2%
+step python  scripts/8_celltype/fetal_atac_overlap.py 0.99      # top 1%
+step python  scripts/8_celltype/fetal_atac_overlap.py 0.95      # top 5%
+step bash    scripts/8_celltype/ld_checks.sh                    # r2 values quoted in the text
+
 echo; echo "=== pipeline complete ==="

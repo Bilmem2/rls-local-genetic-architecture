@@ -5,13 +5,15 @@ Parkinson's Disease Across Sleep, Psychiatric, and Movement Disorders."**
 
 The pipeline is anchored on Restless Legs Syndrome (RLS) and screens
 a panel of sleep, psychiatric, and movement traits, including Parkinson's disease (PD), through
-four layers:
+five layers:
 
 1. **Global** genetic correlation (LDSC)
 2. **Local** genetic correlation (LAVA, per ~2,495 LD blocks)
 3. **Colocalization** (`coloc.abf` at every block passing the local screen, plus prior/window
    sensitivity and `coloc.susie` at the colocalizing pairs)
 4. **Cross-ancestry** comparison of the TOX3 RLS-PD signal (EUR / AFR / AMR)
+5. **Brain cell-type follow-up** of the colocalizing pairs (single-nucleus eQTL colocalization,
+   a three-trait test at TOX3 with `moloc`, and adult and fetal brain chromatin accessibility)
 
 Summary-statistic files and LD reference panels are **not** redistributed here (they are public or
 collaborator-provided; see **Data**). The scripts document every input and its source.
@@ -32,6 +34,8 @@ After setting the paths (see **Configuration**), the top-level driver runs every
    coloc-SuSiE, FinnGen obstructive sleep apnea).
 6. **Cross-ancestry** - TOX3 forest + per-SNP (beta-beta) concordance.
 7. **Figures**.
+8. **Cell type** - single-nucleus eQTL colocalization in seven brain cell types, the three-trait
+   test at TOX3, and the chromatin-accessibility overlap of the shared credible sets.
 
 Within a stage the scripts are largely independent, with two ordering rules that `run_all.sh`
 already encodes: each `annotate_*` script must run before the `munge_*` scripts that consume its
@@ -80,6 +84,13 @@ Scripts are grouped by pipeline stage; run the stages in order (or use `run_all.
 
 Both read their numbers from the tables in `results/`, so a figure cannot drift away from the reported values.
 
+### `scripts/8_celltype/` - brain cell-type follow-up of the colocalizing pairs
+- `get_celltype_data.sh` (SingleBrain single-nucleus eQTL summary statistics for seven cell types, reduced to +-1 Mb around each colocalizing locus, and the CATlas adult-brain cCREs)
+- `celltype_eqtl_coloc.R` (run once per cell type; `coloc.abf` between each trait of the eight pairs in Table 1 and every gene whose lead eQTL (FDR < 0.05) lies within +-500 kb of the GWAS lead, at least 50 shared variants, under three priors; also the eQTL effect at the GWAS lead on the GWAS effect allele) and `combine_celltype_results.py` (adds gene symbols from the Ensembl REST API and assembles the 388 tests, **Supplementary Table S6**)
+- `tox3_moloc.R` (RLS, PD and the oligodendrocyte *TOX3* eQTL tested jointly with `moloc`, under three prior settings, with the pairwise `coloc.abf` results recomputed on the same variants)
+- `shared_variant_credible_sets.R` (95% credible set of the shared variant of each pair, `coloc.abf`, +-500 kb, p12 = 1e-5), `catlas_overlap.py` (overlap with the cCREs of 107 adult brain cell subclasses) and `fetal_atac_overlap.py` (overlap with accessible chromatin in 12 fetal cerebrum and cerebellum cell types from Descartes; top 2% of 200-bp bins, repeated at 1% and 5% by passing 0.99 or 0.95)
+- `ld_checks.sh` (the two pairwise r2 values quoted in the text)
+
 ### Functional annotation (no script)
 The lead variants of the colocalizing pairs were annotated in the Open Targets Platform (release 26.09,
 accessed November 2026): GWAS and molecular-QTL credible sets, locus-to-gene (L2G) scores and
@@ -99,7 +110,9 @@ local correlations carried to colocalization, **Supplementary Table S3**),
 (African-ancestry check at the colocalizing loci), `lava_pd_rls_afr.csv` and `lava_pd_rls_amr.csv`
 (the African- and Admixed-American-ancestry RLS x PD scans), `known_vs_novel_blocks.csv`
 (genome-wide-significance status of every screened block, the GWS column of Supplementary Table S3),
-and `functional_annotation.tsv` (**Table 2**).
+`functional_annotation.tsv` (**Table 2**), and the cell-type follow-up: `celltype_eqtl_coloc_all.tsv`
+(**Supplementary Table S6**), `celltype_eqtl_direction_at_lead.tsv`, `tox3_moloc.txt`,
+`shared_variant_credible_sets.tsv`, `catlas_credset_overlap.tsv` and `fetal_atac_credset*.tsv`.
 
 ## Software
 
@@ -108,8 +121,12 @@ and `functional_annotation.tsv` (**Table 2**).
 - **coloc** v5.2.3 (`coloc.abf` and `coloc.susie`) - R 4.3.3
 - **susieR** v0.14.2 - R 4.3.3 (multi-signal fine-mapping behind coloc-SuSiE)
 - **PLINK** v1.9 / v2.0
+- **moloc** v0.1.0 - R 4.3.3, with GenomicRanges 1.54.1 (three-trait colocalization at TOX3)
+- **pyBigWig** 0.3.25 - Python (remote reading of the fetal chromatin-accessibility tracks)
 - **Open Targets Platform** release 26.09 (accessed November 2026) - functional annotation (Table 2)
 - LD reference: 1000 Genomes Phase 3 (EUR / AFR / AMR); HapMap3 SNP list for munging
+- Cell-type references: SingleBrain single-nucleus eQTL meta-analysis (Zenodo record 14908182), CATlas
+  adult human brain cCREs (Table S7 of Li et al. 2023), Descartes fetal chromatin accessibility (Domcke et al. 2020)
 
 Exact package pins and the LDSC Python-3 patches are recorded in `scripts/1_setup/00_setup_environment.sh`.
 
@@ -129,7 +146,9 @@ Under the analysis root the scripts expect `data/gwas/`, `data/ldsc_ref/`, `data
 All GWAS summary statistics, with releases and accessions, are listed in **Supplementary Table S1
 of the manuscript**. Every dataset is publicly available except the multi-ancestry RLS GWAS, which was
 provided by Akcimen et al. Raw sumstats and LD panels are omitted here for size and licensing; the
-download scripts record their sources.
+download scripts record their sources. The brain cell-type reference data are public and are
+downloaded by `scripts/8_celltype/get_celltype_data.sh` (SingleBrain, CATlas) or read remotely by
+`fetal_atac_overlap.py` (Descartes).
 
 ## Reproducibility
 

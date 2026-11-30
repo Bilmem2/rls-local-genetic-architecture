@@ -67,5 +67,38 @@ Machine-readable primary results behind the manuscript.
 - **`functional_annotation.tsv`** - manuscript Table 2: credible-set, QTL, L2G and enhancer evidence
   for each colocalizing lead variant, from the Open Targets Platform (release 26.09, November 2026).
 
+### Brain cell-type follow-up
+
+- **`celltype_eqtl_coloc_all.tsv`** - manuscript Supplementary Table S6: 388 `coloc.abf` tests between
+  each trait of the eight pairs in Table 1 and the single-nucleus eQTLs (SingleBrain) of every gene with a
+  lead eQTL (FDR < 0.05) within +-500 kb of the GWAS lead, in seven brain cell types (OD oligodendrocytes,
+  OPC, Ast astrocytes, MG microglia, Ext excitatory and IN inhibitory neurons, End endothelial cells).
+  PP.H4 and PP.H3 at p12 = 1e-5, 1e-6 (`_strict`) and 5e-5 (`_lenient`), the variant with the highest
+  shared posterior and the top eQTL variant. Seven tests exceed PP.H4 = 0.80: RLS and PD with the
+  oligodendrocyte *TOX3* eQTL (0.979, 0.933), obstructive sleep apnea with the neuronal *CCDC148* and
+  *PKP4* eQTLs (0.896 to 0.918), and PD with the oligodendrocyte *ADAM15* eQTL in the *GBA1* region
+  (0.987); every other test is at most 0.62. In the obstructive sleep apnea rows, whose summary statistics
+  carry no rsIDs, the variant columns give the hg38 position and alleles.
+- **`celltype_eqtl_direction_at_lead.tsv`** - the eQTL effect at each GWAS lead variant, expressed on the
+  GWAS effect allele. rs3104769-T: oligodendrocyte *TOX3* eQTL beta +0.426 (P = 1.2e-41), RLS beta -0.146,
+  PD beta +0.078.
+- **`tox3_moloc.txt`** - three-trait colocalization at *TOX3* (RLS, PD and the oligodendrocyte *TOX3* eQTL;
+  2,117 shared variants). Posterior that one variant underlies all three: 0.888 with priors 1e-4 / 1e-5 / 1e-6
+  for one, two and three traits, 0.876 with 1e-4 / 1e-6 / 1e-7, and 0.442 with 1e-4 / 1e-5 / 1e-7; the
+  alternative is RLS and the eQTL sharing a variant with a distinct PD variant. The most likely shared
+  variant is the eQTL lead rs3104774 (r2 = 1.00 with rs3104769). The file also lists the pairwise
+  `coloc.abf` results recomputed on the same variants.
+- **`shared_variant_credible_sets.tsv`** - 95% credible set of the shared variant of each pair (`coloc.abf`,
+  +-500 kb, p12 = 1e-5), with the per-variant shared posterior.
+- **`catlas_credset_overlap.tsv`** - credible-set variants inside CATlas adult-brain cCREs and the cell
+  subclasses in which each cCRE is accessible. At *TOX3*, rs3104768 (shared posterior 0.09) lies in a cCRE
+  assigned only to the three oligodendrocyte subclasses.
+- **`fetal_atac_credset.tsv`**, **`fetal_atac_credset_q0.99.tsv`**, **`fetal_atac_credset_q0.95.tsv`** - for
+  each pair and fetal brain cell type (Descartes), the summed shared posterior of credible-set variants in
+  accessible chromatin and whether the lead variant is accessible, at the top 2% (primary), 1% and 5% of
+  200-bp bins. At *SKOR2* 60% of the posterior (including the lead) is accessible in fetal Purkinje neurons
+  at 2% (33% at 1%, the only accessible cell type); other cell types reach at most 8% at 2%, but several
+  reach similar values at 5%.
+
 Numbers are taken directly from the analysis outputs (LDSC logs, the coloc screen, and the gated
 LAVA estimates); see `scripts/` for how each was produced.
