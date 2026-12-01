@@ -66,6 +66,7 @@ step Rscript scripts/5_coloc/finngen_osa_coloc.R               # RLS x FinnGen O
 step Rscript scripts/6_cross_ancestry_tox3/run_xanc_coloc_afr.R  # AFR local rg at the colocalizing loci
 step bash    scripts/6_cross_ancestry_tox3/betabeta_extract.sh   # also renders betabeta_plot.py
 step python  scripts/6_cross_ancestry_tox3/forest_tox3.py       # Figure 5
+step Rscript scripts/6_cross_ancestry_tox3/tox3_coloc_gp2.R     # RLS x PD (GP2) colocalization at TOX3
 
 # ---- Stage 7: figures ----
 step Rscript scripts/7_figures/forest_rg.R                      # Figure 2

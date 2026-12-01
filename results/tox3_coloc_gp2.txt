@@ -1,0 +1,4 @@
+GP2 at rs3104769 (chr16:52593319): T/C
+  beta 0.0499  SE 0.0069  P 3.849e-13
+RLS x PD (Nalls, no 23andMe)     nSNP 2913  PP.H4 at p12 = 1e-06: 0.564  2e-06: 0.721  5e-06: 0.866  1e-05: 0.928  5e-05: 0.985
+RLS x PD (GP2 EUR meta-analysis) nSNP 3208  PP.H4 at p12 = 1e-06: 0.341  2e-06: 0.509  5e-06: 0.722  1e-05: 0.838  5e-05: 0.963

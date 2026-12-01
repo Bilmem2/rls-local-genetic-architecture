@@ -78,6 +78,7 @@ Scripts are grouped by pipeline stage; run the stages in order (or use `run_all.
 ### `scripts/6_cross_ancestry_tox3/` - TOX3/CASC16 cross-ancestry
 - `run_xanc_coloc_afr.R` (African-ancestry local rg at every colocalizing locus; the TOX3 row reproduces the primary estimate and acts as a positive control)
 - `forest_tox3.py` (local-rg forest across datasets and ancestries; Figure 5), `betabeta_extract.sh` + `betabeta_plot.py` (per-SNP effect concordance)
+- `tox3_coloc_gp2.R` (RLS x PD colocalization at TOX3 with the GP2 European meta-analysis across the prior grid; the Nalls row reproduces the main result)
 
 ### `scripts/7_figures/`
 - `forest_rg.R` (global-rg forest, Figure 2), `coloc_selectivity.py` (local rg against colocalization posterior, Figure 3)
